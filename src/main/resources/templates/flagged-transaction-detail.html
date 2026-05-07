@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flagged Transaction Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        nav {
+            background: #333;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: #555;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .breadcrumb {
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .detail-header h2 {
+            color: #333;
+            margin: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .detail-item {
+            border: 1px solid #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+
+        .detail-item label {
+            display: block;
+            font-size: 0.85em;
+            color: #999;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .detail-item .value {
+            font-size: 1.1em;
+            color: #333;
+            word-break: break-word;
+        }
+
+        .review-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .review-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1em;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.95em;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .transaction-info {
+            background: #f0f7ff;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .transaction-info h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .review-status {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .review-status.completed {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🔒 Fraud Detection System</h1>
+            <nav>
+                <a href="/admin/dashboard">Dashboard</a>
+                <a href="/">Home</a>
+                <a href="/h2-console" target="_blank">Database</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="/admin/dashboard">Dashboard</a> > Flagged Transaction Details
+        </div>
+
+        <!-- Success/Error Messages -->
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <!-- Transaction Details Card -->
+        <div class="detail-card">
+            <div class="detail-header">
+                <div>
+                    <h2>Flagged Transaction</h2>
+                    <p style="color: #999; margin-top: 5px;">Transaction ID: <strong th:text="${flaggedTransaction.transactionId}">TXN-12345</strong></p>
+                </div>
+                <span class="badge badge-danger" th:text="${flaggedTransaction.fraudReason}">High Amount</span>
+            </div>
+
+            <!-- Transaction Info Box -->
+            <div class="transaction-info">
+                <h4>🚨 Fraud Alert</h4>
+                <p th:text="'This transaction has been flagged for: ' + ${flaggedTransaction.fraudReason}">This transaction has been flagged for fraud detection.</p>
+            </div>
+
+            <!-- Review Status -->
+            <div th:if="${!flaggedTransaction.reviewed}" class="review-status">
+                <strong>⚠️ Status: Pending Review</strong>
+                <p>Please review this transaction and provide notes before closing.</p>
+            </div>
+            <div th:if="${flaggedTransaction.reviewed}" class="review-status completed">
+                <strong>✅ Status: Reviewed</strong>
+                <p>This transaction has been reviewed. Review notes are provided below.</p>
+            </div>
+
+            <!-- Transaction Details Grid -->
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <label>Transaction ID</label>
+                    <div class="value" th:text="${flaggedTransaction.transactionId}">TXN-12345</div>
+                </div>
+                <div class="detail-item">
+                    <label>Account Number</label>
+                    <div class="value" th:text="${flaggedTransaction.accountNumber}">ACC-001</div>
+                </div>
+                <div class="detail-item">
+                    <label>Amount</label>
+                    <div class="value" th:text="${'$' + #numbers.formatDecimal(flaggedTransaction.amount, 0, 'COMMA', 2, 'POINT')}">$50,000.00</div>
+                </div>
+                <div class="detail-item">
+                    <label>Fraud Reason</label>
+                    <div class="value" th:text="${flaggedTransaction.fraudReason}">High Amount Detected</div>
+                </div>
+                <div class="detail-item">
+                    <label>Created Date</label>
+                    <div class="value" th:text="${#dates.format(flaggedTransaction.createdAt, 'MM/dd/yyyy HH:mm:ss')}">01/15/2026 14:30:00</div>
+                </div>
+                <div class="detail-item">
+                    <label>Last Modified</label>
+                    <div class="value" th:text="${#dates.format(flaggedTransaction.lastModifiedAt, 'MM/dd/yyyy HH:mm:ss')}">01/15/2026 14:35:00</div>
+                </div>
+            </div>
+
+            <!-- Review Form -->
+            <div class="review-section" th:if="${!flaggedTransaction.reviewed}">
+                <h3>📝 Add Review</h3>
+                <p style="color: #666; margin-bottom: 20px;">Provide your analysis and decision for this flagged transaction.</p>
+
+                <form th:action="@{/admin/flagged/{id}/review(id=${flaggedTransaction.id})}" method="POST">
+                    <div class="form-group">
+                        <label for="reviewNotes">Review Notes</label>
+                        <textarea id="reviewNotes" name="reviewNotes" placeholder="Enter your review notes here... (e.g., Legitimate large purchase verified, Account compromised, etc.)" required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Mark as Reviewed</button>
+                        <a href="/admin/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- View Review (if already reviewed) -->
+            <div class="review-section" th:if="${flaggedTransaction.reviewed}">
+                <h3>📝 Review Notes</h3>
+                <div class="detail-item" style="background: #e8f5e9; border-left: 4px solid #28a745;">
+                    <label>Admin Notes</label>
+                    <div class="value" th:text="${flaggedTransaction.reviewNotes}">No notes provided</div>
+                </div>
+
+                <div class="form-actions" style="margin-top: 20px;">
+                    <a href="/admin/account" th:href="@{/admin/account/{acc}(acc=${flaggedTransaction.accountNumber})}" class="btn btn-primary">View Account</a>
+                    <a href="/admin/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Fraud Detection System v1.0.0 | Transaction Details | © 2026</p>
+    </footer>
+</body>
+</html>

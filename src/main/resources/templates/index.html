@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .info-box {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .info-box p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .section li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section li:last-child {
+            border-bottom: none;
+        }
+
+        .section code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-admin {
+            background: #dc3545;
+        }
+
+        .btn-admin:hover {
+            background: #c82333;
+        }
+
+        .features {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+
+        .features h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .features ul {
+            columns: 2;
+            list-style-position: inside;
+        }
+
+        .features li {
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+
+        @media (max-width: 768px) {
+            .sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .features ul {
+                columns: 1;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Fraud Detection System</h1>
+        <p class="subtitle">Advanced Transaction Monitoring with Clean Architecture</p>
+
+        <div class="info-box alert alert-info">
+            <p><strong>Welcome to the Transaction Monitoring & Fraud Detection System!</strong></p>
+            <p>This system provides comprehensive fraud detection, account management, and administrative controls for monitoring suspicious transactions.</p>
+        </div>
+
+        <div class="features">
+            <h3>🎯 Key Features</h3>
+            <ul>
+                <li>Real-time transaction processing</li>
+                <li>Multi-rule fraud detection</li>
+                <li>Automatic account freezing on fraud</li>
+                <li>Admin dashboard for review</li>
+                <li>Transaction history tracking</li>
+                <li>JPA auditing with timestamps</li>
+                <li>Async event processing</li>
+                <li>Comprehensive error handling</li>
+            </ul>
+        </div>
+
+        <div class="sections">
+            <div class="section">
+                <h2>📊 Fraud Detection Rules</h2>
+                <ul>
+                    <li><strong>High Amount:</strong> > 100,000</li>
+                    <li><strong>Velocity Check:</strong> >3 tx/min</li>
+                    <li><strong>New Device/Location:</strong> First use detected</li>
+                    <li><strong>Automatic Actions:</strong> Auto-freeze on fraud</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>🛠️ System Components</h2>
+                <ul>
+                    <li>Customer & Account Management</li>
+                    <li>Transaction Processing</li>
+                    <li>Fraud Detection Service</li>
+                    <li>Event-Driven Architecture</li>
+                    <li>Admin Dashboard UI</li>
+                    <li>Global Exception Handling</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="links">
+            <a href="/admin/dashboard" class="btn btn-admin">📋 Admin Dashboard</a>
+            <a href="http://localhost:8080/h2-console" class="btn btn-secondary" target="_blank">💾 H2 Console</a>
+            <a href="/api/transactions" class="btn btn-secondary" target="_blank">🔗 API Docs</a>
+        </div>
+
+        <div class="info-box">
+            <p><strong>Quick Start:</strong></p>
+            <p><strong>Process a Debit Transaction:</strong> <code>POST /api/transactions/{accountNumber}/debit?amount=5000&deviceId=device1&location=NewYork</code></p>
+            <p><strong>View Account Transactions:</strong> <code>GET /api/transactions/{accountNumber}</code></p>
+            <p><strong>Admin Dashboard:</strong> <code>GET /admin/dashboard</code></p>
+        </div>
+
+        <div class="footer">
+            <p>Fraud Detection System v1.0.0 | Built with Spring Boot 3.2.1, Java 17 & Clean Architecture</p>
+        </div>
+    </div>
+</body>
+</html>
